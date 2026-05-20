@@ -1,4 +1,4 @@
-package com.github.xepozz.screencaptureplugin.startup
+package com.github.xepozz.screen.capture.startup
 
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project

@@ -1,4 +1,4 @@
-package com.github.xepozz.screencaptureplugin.toolWindow
+package com.github.xepozz.screen.capture.toolWindow
 
 import com.intellij.openapi.components.service
 import com.intellij.openapi.diagnostic.thisLogger
@@ -8,8 +8,8 @@ import com.intellij.openapi.wm.ToolWindowFactory
 import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBPanel
 import com.intellij.ui.content.ContentFactory
-import com.github.xepozz.screencaptureplugin.MyBundle
-import com.github.xepozz.screencaptureplugin.services.MyProjectService
+import com.github.xepozz.screen.capture.ScreenCaptureBundle
+import com.github.xepozz.screen.capture.services.MyProjectService
 import javax.swing.JButton
 
 
@@ -32,12 +32,12 @@ class MyToolWindowFactory : ToolWindowFactory {
         private val service = toolWindow.project.service<MyProjectService>()
 
         fun getContent() = JBPanel<JBPanel<*>>().apply {
-            val label = JBLabel(MyBundle["randomLabel", "?"])
+            val label = JBLabel(ScreenCaptureBundle["randomLabel", "?"])
 
             add(label)
-            add(JButton(MyBundle["shuffle"]).apply {
+            add(JButton(ScreenCaptureBundle["shuffle"]).apply {
                 addActionListener {
-                    label.text = MyBundle["randomLabel", service.getRandomNumber()]
+                    label.text = ScreenCaptureBundle["randomLabel", service.getRandomNumber()]
                 }
             })
         }

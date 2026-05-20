@@ -26,7 +26,27 @@
     <resource-bundle>messages.ScreenCaptureBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.xepozz.screen.capture.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.xepozz.screen.capture.startup.MyProjectActivity" />
+        <toolWindow id="Screen Capture"
+                    anchor="right"
+                    secondary="false"
+                    canCloseContents="true"
+                    icon="/icons/screenCapture.svg"
+                    factoryClass="com.github.xepozz.screen.capture.ui.CaptureToolWindowFactory"/>
+
+        <fileEditorProvider
+                implementation="com.github.xepozz.screen.capture.editor.CaptureSessionFileEditorProvider"/>
+
+        <registryKey
+                key="screencapture.profiling.enabled"
+                description="Screen Capture: log per-frame timing decomposition (native ms = CG roundtrip + JVM copy, deliver ms = listener path) once per second to idea.log"
+                defaultValue="false"
+                restartRequired="false"/>
     </extensions>
+
+    <actions>
+        <action id="screencapture.DockBackToToolWindow"
+                class="com.github.xepozz.screen.capture.editor.DockBackToToolWindowAction">
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>

@@ -16,10 +16,10 @@ dependencies {
     // JNA is bundled in the IntelliJ Platform at runtime; declare compileOnly
     // so we compile against the same surface without shipping a duplicate
     // copy in the plugin distribution.
-    compileOnly("net.java.dev.jna:jna:5.14.0")
-    compileOnly("net.java.dev.jna:jna-platform:5.14.0")
-    testCompileOnly("net.java.dev.jna:jna:5.14.0")
-    testCompileOnly("net.java.dev.jna:jna-platform:5.14.0")
+    compileOnly("net.java.dev.jna:jna:5.19.1")
+    compileOnly("net.java.dev.jna:jna-platform:5.19.1")
+    testCompileOnly("net.java.dev.jna:jna:5.19.1")
+    testCompileOnly("net.java.dev.jna:jna-platform:5.19.1")
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
